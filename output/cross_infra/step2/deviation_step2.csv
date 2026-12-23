@@ -1,0 +1,7 @@
+config,deviations,gain,loss,neutral,fallbacks
+Ranker-top1,0,0,0,0,0
+Exp4,65,1,25,39,0
+Exp5,66,1,28,37,0
+R1,9,1,0,8,0
+R2,7,1,1,5,0
+R3,2,1,0,1,0

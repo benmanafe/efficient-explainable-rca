@@ -88,10 +88,26 @@ The full suite takes about 4 minutes.
 
 ## Results
 
-Cross-infrastructure results (74 incidents, local `llama3.1:8b` via Ollama) are in
-[output/cross_infra/REPORT.md](output/cross_infra/REPORT.md). It covers ranking metrics, component-level
-accuracy, paired statistical tests and token/latency costs. Component accuracy is low overall for
-every configuration; read the report for the exact figures and caveats before citing them.
+Summary of the latest runs (74 incidents, local `llama3.1:8b-instruct-q4_K_M` via Ollama). Full
+tables are in [`output/results/summary.csv`](output/results/summary.csv),
+[`output/cross_infra/REPORT.md`](output/cross_infra/REPORT.md) (Exp1-5, out-of-sample two-fold
+evaluation) and [`output/cross_infra/step2/REPORT2.md`](output/cross_infra/step2/REPORT2.md)
+(R1-R3 candidate-constrained variants).
+
+| Experiment | Configuration | Accuracy | Cloudbed-1 | Cloudbed-2 | Valid | Mean tokens | Mean latency (ms) |
+|---|---|---|---|---|---|---|---|
+| Exp1 | Raw telemetry | 0.1081 | 0.1143 | 0.1026 | 0.9595 | 472.0 | 3344.2 |
+| Exp2 | Evidence graph, 8K | 0.1081 | 0.1143 | 0.1026 | 1.0000 | 491.9 | 3554.9 |
+| Exp3 | Evidence graph, 4K, no ranking | 0.1081 | 0.1143 | 0.1026 | 1.0000 | 491.9 | 3574.9 |
+| Exp4 | Ranked evidence, no SHAP | 0.1081 | 0.0286 | 0.1795 | 0.7162 | 3986.9 | 29516.5 |
+| Exp5 | Ranked evidence + SHAP | 0.0811 | 0.0000 | 0.1538 | 0.7703 | 3987.2 | 29495.9 |
+| R1 | Candidate-constrained + positive SHAP (guarded) | 0.4595 | 0.4286 | 0.4872 | 1.0000 | 4748.3 | 25520.2 |
+| R2 | Candidate-constrained + positive SHAP (anchored) | 0.4459 | 0.4286 | 0.4615 | 1.0000 | 4319.7 | 20510.8 |
+| R3 | Candidate-constrained, no SHAP (anchored) | 0.4595 | 0.4286 | 0.4872 | 1.0000 | 4470.6 | 23096.2 |
+
+Ranking results (latest two-fold out-of-sample, pooled over 74 incidents): Top-1 33/74 (44.59%),
+Top-3 39/74 (52.70%), Top-5 42/74 (56.76%), MRR 0.3673, ROC-AUC 0.8619; see
+[`output/cross_infra/ranking_metrics.csv`](output/cross_infra/ranking_metrics.csv).
 
 ## Data
 

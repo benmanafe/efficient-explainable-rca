@@ -1,2 +1,9 @@
-Experiment,Accuracy,SBERT,RCC,Mean_Lat_ms,Median_Lat_ms,Mean_Tokens,Valid_Rate,N
-exp5_ranked_no_shap,0.0946,0.5392,0.0838,14234.61,10344.36,3952.3,0.9595,74
+experiment,configuration,accuracy,cloudbed1_accuracy,cloudbed2_accuracy,valid_rate,mean_tokens,median_tokens,mean_latency_ms,median_latency_ms,n
+Exp1_raw_telemetry,Raw telemetry,0.1081,0.1143,0.1026,0.9595,472.0,492.0,3344.2,3469.3,74
+Exp2_evidence_graph,"Evidence graph, 8K",0.1081,0.1143,0.1026,1.0,491.9,492.5,3554.9,3472.1,74
+Exp3_graph_no_rank_4k,"Evidence graph, 4K, no ranking",0.1081,0.1143,0.1026,1.0,491.9,492.5,3574.9,3496.6,74
+Exp4_ranked_no_shap,"Ranked evidence, no SHAP",0.1081,0.0286,0.1795,0.7162,3986.9,3988.0,29516.5,13150.2,74
+Exp5_ranked_shap,Ranked evidence + SHAP,0.0811,0.0,0.1538,0.7703,3987.2,3986.5,29495.9,7809.8,74
+R1,Step 2 R1: candidate-constrained + positive SHAP (guarded),0.4595,0.4286,0.4872,1.0,4748.3,6346.0,25520.2,10266.9,74
+R2,Step 2 R2: candidate-constrained + positive SHAP (anchored),0.4459,0.4286,0.4615,1.0,4319.7,4996.0,20510.8,13055.6,74
+R3,"Step 2 R3: candidate-constrained, no SHAP (anchored)",0.4595,0.4286,0.4872,1.0,4470.6,4999.0,23096.2,10823.5,74

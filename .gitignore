@@ -23,10 +23,16 @@ snapshots/
 output/datasets/
 output/models/
 output/figures/
-output/cross_infra/step2/
 *.jsonl
 *.joblib
 *.pkl
+
+# Step 2 bulk results (keep report, protocol and summary tables)
+output/cross_infra/step2/*
+!output/cross_infra/step2/REPORT2.md
+!output/cross_infra/step2/PLAN.md
+!output/cross_infra/step2/*_step2.csv
+!output/cross_infra/step2/faithfulness_summary.csv
 
 # Bulk results (regenerate via RUN_GUIDE.md)
 output/results/per_incident_*.csv
@@ -36,13 +42,13 @@ output/cross_infra/combined_*.csv
 output/cross_infra/pooled_rankings.csv
 output/cross_infra/pooled_per_incident.csv
 output/cross_infra/llm/
-output/cross_infra/llm_both_folds/
+output/cross_infra/llm_both_folds/*
+!output/cross_infra/llm_both_folds/summary.json
 output/cross_infra/llm_exp1/
 output/cross_infra/old_vs_new_comparison.csv
 output/cross_infra/graph_vs_pooled_ranking_check.*
 output/cross_infra/run_log.txt
 output/cross_infra/correctness_matrix.csv
-output/cross_infra/token_latency.csv
 output/cross_infra/summary.json
 output/cross_infra/per_incident.csv
 output/cross_infra/fold_*/rankings.csv

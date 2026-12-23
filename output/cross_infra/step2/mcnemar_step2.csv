@@ -1,0 +1,5 @@
+comparison,b,c,raw_p,holm_adjusted_p,significant,family_size
+R2 vs Ranker-top1,1,1,1.0,1.0,False,4
+R2 vs R3,0,1,1.0,1.0,False,4
+R2 vs Exp5,27,0,1.4901161193847656e-08,5.960464477539063e-08,True,4
+R1 vs Exp5,29,1,5.774199962615967e-08,1.73225998878479e-07,True,4

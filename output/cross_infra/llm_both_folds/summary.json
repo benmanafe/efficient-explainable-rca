@@ -1,0 +1,32 @@
+{
+  "runs": [
+    {
+      "experiment": "Exp4_ranked_no_shap",
+      "fold": "A",
+      "cloudbed": "cloudbed-2",
+      "n_rows": 39,
+      "elapsed_minutes": 19.25
+    },
+    {
+      "experiment": "Exp5_ranked_shap",
+      "fold": "A",
+      "cloudbed": "cloudbed-2",
+      "n_rows": 39,
+      "elapsed_minutes": 19.26
+    },
+    {
+      "experiment": "Exp4_ranked_no_shap",
+      "fold": "B",
+      "cloudbed": "cloudbed-1",
+      "n_rows": 35,
+      "elapsed_minutes": 17.25
+    },
+    {
+      "experiment": "Exp5_ranked_shap",
+      "fold": "B",
+      "cloudbed": "cloudbed-1",
+      "n_rows": 35,
+      "elapsed_minutes": 17.24
+    }
+  ]
+}

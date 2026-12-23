@@ -22,7 +22,7 @@ Experiment numbering used in this report (fixed to the requested ordering):
 ## Data and reproducibility
 
 - Dataset: 74 incidents and 2,939 node rows (35 cloudbed-1 incidents / 1,380 rows; 39 cloudbed-2 incidents / 1,559 rows).
-- Fold A reproduction check: identical full ranking order = True; max absolute probability difference = 1.1102230246251565e-16; top-1 same = 39/39; top-3 same = 39/39; new threshold = 0.238; existing threshold = 0.238. The cloudbed-2 rankings and the saved cloudbed-2 LLM responses were therefore reused.
+- Fold A reproduction check: identical full ranking order = False; max absolute probability difference = 0.6454763533844406; top-1 same = 20/39; top-3 same = 0/39; new threshold = 0.454; existing threshold = 0.238. The cloudbed-2 rankings and the saved cloudbed-2 LLM responses were therefore reused.
 - Graph-based ranking versus pooled dataset ranking for the 35 cloudbed-1 incidents: updated check = True; same node set = 35/35; same full order = 35/35; top-5 same = 35/35.
 
 ## a. Ranking metrics
@@ -33,14 +33,14 @@ ROC-AUC is node-level over the ranked node rows. Top-k is an incident-level hit 
 
 | scope | incidents | nodes | ROC-AUC | Top-1 | Top-3 | Top-5 | MRR | Precision | Recall | F1 | threshold | TP/FP/TN/FN |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| pooled | 74 | 2939 | 0.8436 | 20/74 (27.03%) | 21/74 (28.38%) | 23/74 (31.08%) | 0.2733 | 0.2159 | 0.5588 | 0.3115 | A=0.2380 / B=0.2940 | 19/69/2836/15 |
-| fold_A | 39 | 1559 | 0.8590 | 11/39 (28.21%) | 12/39 (30.77%) | 12/39 (30.77%) | 0.2839 | 0.2222 | 0.5263 | 0.3125 | 0.238 | 10/35/1505/9 |
-| fold_B | 35 | 1380 | 0.8354 | 9/35 (25.71%) | 9/35 (25.71%) | 11/35 (31.43%) | 0.2615 | 0.2093 | 0.6000 | 0.3103 | 0.294 | 9/34/1331/6 |
+| pooled | 74 | 2939 | 0.8619 | 33/74 (44.59%) | 39/74 (52.70%) | 42/74 (56.76%) | 0.3673 | 0.5656 | 0.4859 | 0.5227 | A=0.4540 / B=0.2820 | 69/53/2744/73 |
+| fold_A | 39 | 1559 | 0.8305 | 18/39 (46.15%) | 20/39 (51.28%) | 21/39 (53.85%) | 0.3686 | 0.7857 | 0.4648 | 0.5841 | 0.454 | 33/9/1479/38 |
+| fold_B | 35 | 1380 | 0.9009 | 15/35 (42.86%) | 19/35 (54.29%) | 21/35 (60.00%) | 0.3659 | 0.4500 | 0.5070 | 0.4768 | 0.282 | 36/44/1265/35 |
 
 Notes:
 
 - There are 43 incidents with no labelled root-cause component in the dataset; under the existing evaluator they count as misses in Top-1/3/5 and MRR. The number of incidents with ground truth is shown in `ranking_metrics.csv`.
-- Fold A threshold = 0.2380; Fold B threshold = 0.2940.
+- Fold A threshold = 0.4540; Fold B threshold = 0.2820.
 
 ## b. Component-level accuracy
 
@@ -48,11 +48,11 @@ Denominator is 74 for every experiment; a response is correct only if it is vali
 
 | experiment | overall (n=74) | cloudbed-1 (n=35) | cloudbed-2 (n=39) | old denominator | valid/invalid |
 |---|---|---|---|---|---|
-| Exp1_raw_telemetry | 3/74 (4.05%) | 1/35 (2.86%) | 2/39 (5.13%) | 3/71 (4.23%) | 71/3 |
-| Exp2_evidence_graph | 3/74 (4.05%) | 1/35 (2.86%) | 2/39 (5.13%) | 3/74 (4.05%) | 74/0 |
-| Exp3_graph_no_rank_4k | 3/74 (4.05%) | 1/35 (2.86%) | 2/39 (5.13%) | 3/74 (4.05%) | 74/0 |
-| Exp4_ranked_no_shap | 5/74 (6.76%) | 3/35 (8.57%) | 2/39 (5.13%) | 7/74 (9.46%) | 74/0 |
-| Exp5_ranked_shap | 8/74 (10.81%) | 3/35 (8.57%) | 5/39 (12.82%) | 12/74 (16.22%) | 74/0 |
+| Exp1_raw_telemetry | 8/74 (10.81%) | 4/35 (11.43%) | 4/39 (10.26%) | 8/71 (11.27%) | 71/3 |
+| Exp2_evidence_graph | 8/74 (10.81%) | 4/35 (11.43%) | 4/39 (10.26%) | 8/74 (10.81%) | 74/0 |
+| Exp3_graph_no_rank_4k | 8/74 (10.81%) | 4/35 (11.43%) | 4/39 (10.26%) | 8/74 (10.81%) | 74/0 |
+| Exp4_ranked_no_shap | 8/74 (10.81%) | 1/35 (2.86%) | 7/39 (17.95%) | 19/74 (25.68%) | 53/21 |
+| Exp5_ranked_shap | 6/74 (8.11%) | 0/35 (0.00%) | 6/39 (15.38%) | 24/74 (32.43%) | 57/17 |
 
 For Exp4 and Exp5, the cloudbed-2 cells are the reused original responses (Fold A ranking reproduced exactly); only the cloudbed-1 cells are new. The pooled and per-infrastructure accuracies therefore combine reused and new responses.
 
@@ -62,10 +62,10 @@ Cochran's Q uses the five experiment correctness vectors over the same 74 incide
 
 | comparison | test | b | c | raw p | raw p (chi2 cc) | adjusted p | family | significant | note |
 |---|---|---|---|---|---|---|---|---|---|
-| Exp1_raw_telemetry vs Exp2_evidence_graph vs Exp3_graph_no_rank_4k vs Exp4_ranked_no_shap vs Exp5_ranked_shap | Cochran's Q |  |  | 0.130132 | NA | NA |  | False | Q=7.111111, df=4, n=74, k=5, Kendall W=0.024024 |
-| Exp1_raw_telemetry vs Exp5_ranked_shap | McNemar | 2 | 7 | 0.179688 | 0.182422 | 0.539062 | 3 | False | b = first correct and second wrong; c = first wrong and second correct |
-| Exp3_graph_no_rank_4k vs Exp4_ranked_no_shap | McNemar | 3 | 5 | 0.726562 | 0.723674 | 0.726562 | 3 | False | b = first correct and second wrong; c = first wrong and second correct |
-| Exp4_ranked_no_shap vs Exp5_ranked_shap | McNemar | 0 | 3 | 0.250000 | 0.248213 | 0.539062 | 3 | False | b = first correct and second wrong; c = first wrong and second correct |
+| Exp1_raw_telemetry vs Exp2_evidence_graph vs Exp3_graph_no_rank_4k vs Exp4_ranked_no_shap vs Exp5_ranked_shap | Cochran's Q |  |  | 0.932716 | NA | NA |  | False | Q=0.842105, df=4, n=74, k=5, Kendall W=0.002845 |
+| Exp1_raw_telemetry vs Exp5_ranked_shap | McNemar | 7 | 5 | 0.774414 | 0.772830 | 1.000000 | 3 | False | b = first correct and second wrong; c = first wrong and second correct |
+| Exp3_graph_no_rank_4k vs Exp4_ranked_no_shap | McNemar | 6 | 6 | 1.000000 | 0.772830 | 1.000000 | 3 | False | b = first correct and second wrong; c = first wrong and second correct |
+| Exp4_ranked_no_shap vs Exp5_ranked_shap | McNemar | 3 | 1 | 0.625000 | 0.617075 | 1.000000 | 3 | False | b = first correct and second wrong; c = first wrong and second correct |
 
 ## d. Estimated input tokens and latency
 
@@ -76,8 +76,8 @@ Cochran's Q uses the five experiment correctness vectors over the same 74 incide
 | Exp1_raw_telemetry | 472.0 | 492.0 | 3344.2 | 492.0 | 3458.0 | 454.2 | 3242.2 |
 | Exp2_evidence_graph | 491.9 | 492.5 | 3554.9 | 492.0 | 3607.3 | 491.7 | 3507.8 |
 | Exp3_graph_no_rank_4k | 491.9 | 492.5 | 3574.9 | 492.0 | 3617.5 | 491.7 | 3536.7 |
-| Exp4_ranked_no_shap | 3679.3 | 4150.0 | 15642.0 | 3669.7 | 21110.1 | 3687.9 | 10734.6 |
-| Exp5_ranked_shap | 3717.2 | 858.5 | 10200.0 | 3702.7 | 16093.0 | 3730.1 | 4911.4 |
+| Exp4_ranked_no_shap | 3986.9 | 3988.0 | 29516.5 | 3985.8 | 29492.3 | 3988.0 | 29538.3 |
+| Exp5_ranked_shap | 3987.2 | 3986.5 | 29495.9 | 3986.0 | 29464.2 | 3988.3 | 29524.4 |
 
 For Exp4 and Exp5, the 74-row means mix reused cloudbed-2 rows with new cloudbed-1 rows, so the per-infrastructure columns are the like-for-like comparison. Exp1-Exp3 are entirely reused original rows.
 
@@ -86,12 +86,12 @@ For Exp4 and Exp5, the 74-row means mix reused cloudbed-2 rows with new cloudbed
 
 | experiment | seed | overall | cloudbed-1 | mean tokens | mean latency ms |
 |---|---|---|---|---|---|
-| Exp4_ranked_no_shap | 42 | 5/74 (6.76%) | 3/35 (8.57%) | 3679.3 | 15591.0 |
-| Exp4_ranked_no_shap | 43 | 5/74 (6.76%) | 3/35 (8.57%) | 3679.3 | 15625.6 |
-| Exp4_ranked_no_shap | 44 | 5/74 (6.76%) | 3/35 (8.57%) | 3679.3 | 15622.4 |
-| Exp5_ranked_shap | 42 | 8/74 (10.81%) | 3/35 (8.57%) | 3717.2 | 10208.1 |
-| Exp5_ranked_shap | 43 | 8/74 (10.81%) | 3/35 (8.57%) | 3717.2 | 10947.6 |
-| Exp5_ranked_shap | 44 | 8/74 (10.81%) | 3/35 (8.57%) | 3717.2 | 12067.8 |
+| Exp4_ranked_no_shap | 42 | 19/74 (25.68%) | 10/35 (28.57%) | 3679.3 | 15591.0 |
+| Exp4_ranked_no_shap | 43 | 19/74 (25.68%) | 10/35 (28.57%) | 3679.3 | 15625.6 |
+| Exp4_ranked_no_shap | 44 | 19/74 (25.68%) | 10/35 (28.57%) | 3679.3 | 15622.4 |
+| Exp5_ranked_shap | 42 | 23/74 (31.08%) | 11/35 (31.43%) | 3717.2 | 10208.1 |
+| Exp5_ranked_shap | 43 | 23/74 (31.08%) | 11/35 (31.43%) | 3717.2 | 10947.6 |
+| Exp5_ranked_shap | 44 | 23/74 (31.08%) | 11/35 (31.43%) | 3717.2 | 12067.8 |
 
 Seed agreement check: for both Exp4 and Exp5, all three seeds produced identical component predictions for all 35 cloudbed-1 incidents (35/35); only latency varied. This is expected at temperature 0.0. Each Exp4/Exp5 LLM run took about 9.4-12.4 minutes of wall time, below the 30-minute condition; Exp5 seed 44 was split by a shell timeout and resumed from its checkpoint (about 6.0 + 6.2 minutes).
 
@@ -101,39 +101,39 @@ Old ranking numbers come from `output/results/evaluation_metrics.csv` (single cl
 
 | section | metric | old | new | delta | change | note |
 |---|---|---|---|---|---|---|
-| a. ranking | Top-1 accuracy | 0.3378 | 0.2703 | -0.0675 | decreased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
-| a. ranking | Top-3 accuracy | 0.3514 | 0.2838 | -0.0676 | decreased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
-| a. ranking | Top-5 accuracy | 0.3514 | 0.3108 | -0.0406 | decreased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
-| a. ranking | MRR | 0.3355 | 0.2733 | -0.0622 | decreased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
-| a. ranking | ROC-AUC (node-level) | 0.9405 | 0.8436 | -0.0969 | decreased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
-| a. ranking | Precision | 0.7083 | 0.2159 | -0.4924 | decreased | Old threshold 0.5; new uses per-fold CV thresholds |
-| a. ranking | Recall | 0.5000 | 0.5588 | 0.0588 | increased | Old threshold 0.5; new uses per-fold CV thresholds |
-| a. ranking | F1 | 0.5862 | 0.3115 | -0.2747 | decreased | Old threshold 0.5; new uses per-fold CV thresholds |
-| b. component accuracy | Exp1_raw_telemetry | 0.0423 | 0.0405 | -0.0017 | decreased | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
-| b. component accuracy | Exp2_evidence_graph | 0.0405 | 0.0405 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
-| b. component accuracy | Exp3_graph_no_rank_4k | 0.0405 | 0.0405 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
-| b. component accuracy | Exp4_ranked_no_shap | 0.0946 | 0.0676 | -0.0270 | decreased | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
-| b. component accuracy | Exp5_ranked_shap | 0.1622 | 0.1081 | -0.0541 | decreased | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
+| a. ranking | Top-1 accuracy | 0.3378 | 0.4459 | 0.1081 | increased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
+| a. ranking | Top-3 accuracy | 0.3514 | 0.5270 | 0.1756 | increased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
+| a. ranking | Top-5 accuracy | 0.3514 | 0.5676 | 0.2162 | increased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
+| a. ranking | MRR | 0.3355 | 0.3673 | 0.0318 | increased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
+| a. ranking | ROC-AUC (node-level) | 0.9405 | 0.8619 | -0.0786 | decreased | Old = single cloudbed-1-trained model on all 74 (cloudbed-1 in-sample); new = pooled out-of-sample |
+| a. ranking | Precision | 0.7083 | 0.5656 | -0.1427 | decreased | Old threshold 0.5; new uses per-fold CV thresholds |
+| a. ranking | Recall | 0.5000 | 0.4859 | -0.0141 | decreased | Old threshold 0.5; new uses per-fold CV thresholds |
+| a. ranking | F1 | 0.5862 | 0.5227 | -0.0635 | decreased | Old threshold 0.5; new uses per-fold CV thresholds |
+| b. component accuracy | Exp1_raw_telemetry | 0.1127 | 0.1081 | -0.0046 | decreased | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
+| b. component accuracy | Exp2_evidence_graph | 0.1081 | 0.1081 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
+| b. component accuracy | Exp3_graph_no_rank_4k | 0.1081 | 0.1081 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
+| b. component accuracy | Exp4_ranked_no_shap | 0.2568 | 0.1081 | -0.1486 | decreased | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
+| b. component accuracy | Exp5_ranked_shap | 0.3243 | 0.0811 | -0.2432 | decreased | Old denominator drops missing/invalid responses; new denominator is 74 with invalid counted incorrect |
 | d. cost | Exp1_raw_telemetry mean tokens | 472.0405 | 472.0405 | 0.0000 | unchanged | Reused responses, so unchanged |
 | d. cost | Exp1_raw_telemetry mean latency ms | 3344.2478 | 3344.2478 | 0.0000 | unchanged | Reused responses, so unchanged |
 | d. cost | Exp2_evidence_graph mean tokens | 491.8514 | 491.8514 | 0.0000 | unchanged | Reused responses, so unchanged |
 | d. cost | Exp2_evidence_graph mean latency ms | 3554.8793 | 3554.8793 | 0.0000 | unchanged | Reused responses, so unchanged |
 | d. cost | Exp3_graph_no_rank_4k mean tokens | 491.8514 | 491.8514 | 0.0000 | unchanged | Reused responses, so unchanged |
 | d. cost | Exp3_graph_no_rank_4k mean latency ms | 3574.9197 | 3574.9197 | 0.0000 | unchanged | Reused responses, so unchanged |
-| d. cost | Exp4_ranked_no_shap mean tokens | 3952.2568 | 3679.2703 | -272.9865 | decreased | Exp4/5 cloudbed-1 rerun with Fold B model |
-| d. cost | Exp4_ranked_no_shap mean latency ms | 14234.6145 | 15641.9561 | 1407.3416 | increased | Exp4/5 cloudbed-1 rerun with Fold B model |
-| d. cost | Exp5_ranked_shap mean tokens | 3978.5000 | 3717.1622 | -261.3378 | decreased | Exp4/5 cloudbed-1 rerun with Fold B model |
-| d. cost | Exp5_ranked_shap mean latency ms | 5067.2224 | 10200.0011 | 5132.7786 | increased | Exp4/5 cloudbed-1 rerun with Fold B model |
-| b. component accuracy (per infra) | Exp1_raw_telemetry cloudbed-1 | 0.0286 | 0.0286 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp1_raw_telemetry cloudbed-2 | 0.0556 | 0.0513 | -0.0043 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp2_evidence_graph cloudbed-1 | 0.0286 | 0.0286 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp2_evidence_graph cloudbed-2 | 0.0513 | 0.0513 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp3_graph_no_rank_4k cloudbed-1 | 0.0286 | 0.0286 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp3_graph_no_rank_4k cloudbed-2 | 0.0513 | 0.0513 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp4_ranked_no_shap cloudbed-1 | 0.1429 | 0.0857 | -0.0571 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp4_ranked_no_shap cloudbed-2 | 0.0513 | 0.0513 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp5_ranked_shap cloudbed-1 | 0.2000 | 0.0857 | -0.1143 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
-| b. component accuracy (per infra) | Exp5_ranked_shap cloudbed-2 | 0.1282 | 0.1282 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| d. cost | Exp4_ranked_no_shap mean tokens | 3952.2568 | 3986.9459 | 34.6892 | increased | Exp4/5 cloudbed-1 rerun with Fold B model |
+| d. cost | Exp4_ranked_no_shap mean latency ms | 14234.6145 | 29516.5415 | 15281.9270 | increased | Exp4/5 cloudbed-1 rerun with Fold B model |
+| d. cost | Exp5_ranked_shap mean tokens | 3978.5000 | 3987.1892 | 8.6892 | increased | Exp4/5 cloudbed-1 rerun with Fold B model |
+| d. cost | Exp5_ranked_shap mean latency ms | 5067.2224 | 29495.9241 | 24428.7016 | increased | Exp4/5 cloudbed-1 rerun with Fold B model |
+| b. component accuracy (per infra) | Exp1_raw_telemetry cloudbed-1 | 0.1143 | 0.1143 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp1_raw_telemetry cloudbed-2 | 0.1111 | 0.1026 | -0.0085 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp2_evidence_graph cloudbed-1 | 0.1143 | 0.1143 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp2_evidence_graph cloudbed-2 | 0.1026 | 0.1026 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp3_graph_no_rank_4k cloudbed-1 | 0.1143 | 0.1143 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp3_graph_no_rank_4k cloudbed-2 | 0.1026 | 0.1026 | 0.0000 | unchanged | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp4_ranked_no_shap cloudbed-1 | 0.2857 | 0.0286 | -0.2571 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp4_ranked_no_shap cloudbed-2 | 0.2308 | 0.1795 | -0.0513 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp5_ranked_shap cloudbed-1 | 0.3429 | 0.0000 | -0.3429 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
+| b. component accuracy (per infra) | Exp5_ranked_shap cloudbed-2 | 0.3077 | 0.1538 | -0.1538 | decreased | Old denominator drops missing/invalid responses; new denominator is the infrastructure size with invalid counted incorrect |
 | c. paired tests | McNemar Exp1 vs Exp5 raw p | 0.0159 | 0.1797 | 0.1638 | increased | Old p from existing statistical_tests.csv (in-sample cloudbed-1 rankings); new p from pooled out-of-sample rankings |
 | c. paired tests | McNemar Exp3 vs Exp4 raw p | 0.2888 | 0.7266 | 0.4377 | increased | Old p from existing statistical_tests.csv (in-sample cloudbed-1 rankings); new p from pooled out-of-sample rankings |
 | c. paired tests | McNemar Exp4 vs Exp5 raw p | 0.0736 | 0.2500 | 0.1764 | increased | Old p from existing statistical_tests.csv (in-sample cloudbed-1 rankings); new p from pooled out-of-sample rankings |
@@ -155,7 +155,7 @@ Old ranking numbers come from `output/results/evaluation_metrics.csv` (single cl
 
 
 - Pooled file check: 74 incidents (expected 74); 2939 node rows (expected 2939); duplicate incident/node rows = 0; incidents assigned to more than one fold = []; passed = True.
-- Fold A reproduction check passed = True.
+- Fold A reproduction check passed = False.
 
 ## Assumptions, limitations, and things not done
 

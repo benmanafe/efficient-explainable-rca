@@ -2,11 +2,18 @@
 \centering
 \caption{Experiment Results}
 \label{tab:experiments}
-\begin{tabular}{lccccccr}
+\begin{tabular}{lcccccr}
 \toprule
-Experiment & Accuracy & SBERT & RCC & Mean Lat (ms) & Median Lat (ms) & Tokens & Valid \\
+Experiment & Accuracy & Cloudbed-1 & Cloudbed-2 & Mean Tokens & Mean Lat (ms) & N \\
 \midrule
-  exp5_ranked_no_shap & 0.095 & 0.539 & 0.084 & 14234.6 & 10344.4 & 3952 & 0.960 \\
+Exp1_raw_telemetry & 0.1081 & 0.1143 & 0.1026 & 472 & 3344 & 74 \\
+Exp2_evidence_graph & 0.1081 & 0.1143 & 0.1026 & 492 & 3555 & 74 \\
+Exp3_graph_no_rank_4k & 0.1081 & 0.1143 & 0.1026 & 492 & 3575 & 74 \\
+Exp4_ranked_no_shap & 0.1081 & 0.0286 & 0.1795 & 3987 & 29516 & 74 \\
+Exp5_ranked_shap & 0.0811 & 0.0000 & 0.1538 & 3987 & 29496 & 74 \\
+R1 & 0.4595 & 0.4286 & 0.4872 & 4748 & 25520 & 74 \\
+R2 & 0.4459 & 0.4286 & 0.4615 & 4320 & 20511 & 74 \\
+R3 & 0.4595 & 0.4286 & 0.4872 & 4471 & 23096 & 74 \\
 \bottomrule
 \end{tabular}
 \end{table}
