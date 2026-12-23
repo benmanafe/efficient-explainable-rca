@@ -1,0 +1,2 @@
+top_1_accuracy,top_3_accuracy,top_5_accuracy,mrr,n_incidents,roc_auc,precision,recall,f1,accuracy,n_train
+0.3378,0.3514,0.3514,0.3355,74,0.9405,0.7083,0.5,0.5862,0.9918,2939

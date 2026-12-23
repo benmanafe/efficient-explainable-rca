@@ -1,0 +1,11 @@
+log_id,timestamp,cmdb_id,log_name,value
+log_001,1647736200,shippingservice-1,log_shippingservice-service_application,"severity: info, message: Starting request handler"
+log_002,1647736260,shippingservice-1,log_shippingservice-service_application,"severity: error, message: I/O timeout reading from disk"
+log_003,1647736320,shippingservice-1,log_shippingservice-service_application,"severity: warn, message: Retry attempt 1 of 3"
+log_004,1647736380,shippingservice-1,log_shippingservice-service_application,"severity: error, message: Connection reset by peer"
+log_005,1647736440,shippingservice-1,log_shippingservice-service_application,"severity: error, message: I/O timeout reading from disk"
+log_006,1647736500,shippingservice-1,log_shippingservice-service_application,"severity: info, message: Request completed with retries"
+log_007,1647736200,emailservice-0,log_emailservice-service_application,"severity: info, message: Email sent successfully"
+log_008,1647736260,emailservice-0,log_emailservice-service_application,"severity: warn, message: SMTP connection slow"
+log_009,1647736320,emailservice-0,log_emailservice-service_application,"severity: info, message: Queue size: 5"
+log_010,1647736380,emailservice-0,log_emailservice-service_application,"severity: error, message: Failed to send email to external domain"

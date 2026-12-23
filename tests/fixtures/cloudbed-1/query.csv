@@ -1,0 +1,13 @@
+task_index,instruction,scoring_points
+task_6,"The cloud service system, cloudbed-1, experienced one failure within the time range of March 20, 2022, from 09:00 to 09:30. The specific component responsible for this failure and the underlying reason are currently unknown. You are tasked with identifying the root cause component and the root cause reason.","The only predicted root cause component is shippingservice-1
+The only predicted root cause reason is container read I/O load
+"
+task_3,"The cloud service system, cloudbed-1, experienced one failure within the time range of March 20, 2022, from 09:00 to 09:30. The specific component responsible for this failure is currently unknown. You are tasked with identifying the root cause component.","The only predicted root cause component is shippingservice-1
+"
+task_1,"During the time range of March 20, 2022, from 09:30 to 10:00, the cloudbed-1 system experienced a single failure. The exact time of the root cause occurrence is currently unknown, which complicates the failure diagnosis process. Please identify the root cause occurrence datetime.","The only root cause occurrence time is within 1 minutes (i.e., <=1min) of 2022-03-20 09:54:59
+"
+task_6,"The cloud service system, cloudbed-1, encountered two failures within the time range of March 20, 2022, from 10:00 to 10:30. The exact component responsible for these failures and the underlying reasons are currently unknown. Your task is to identify the root cause component and the root cause reason.","The 1-th predicted root cause component is node-1
+The 1-th predicted root cause reason is node memory consumption
+The 2-th predicted root cause component is node-1
+The 2-th predicted root cause reason is node memory consumption
+"

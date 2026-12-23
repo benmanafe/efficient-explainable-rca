@@ -1,0 +1,23 @@
+{
+  "folds": {
+    "A": {
+      "train": "cloudbed-1",
+      "rank": "cloudbed-2"
+    },
+    "B": {
+      "train": "cloudbed-2",
+      "rank": "cloudbed-1"
+    }
+  },
+  "model_type": "random_forest",
+  "tuning": true,
+  "drop_zero_importance": true,
+  "cv_folds": 5,
+  "seed": 42,
+  "llm_model": "llama3.1:8b-instruct-q4_K_M",
+  "llm_temperature": 0.0,
+  "llm_max_tokens": 4096,
+  "llm_token_budget": 8000,
+  "llm_top_k": 5,
+  "note": "Protocol fixed before running; no tuning after seeing results."
+}

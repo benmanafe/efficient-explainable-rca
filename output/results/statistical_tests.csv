@@ -1,0 +1,45 @@
+comparison,metric,test,p_value,effect_size,effect_magnitude,corrected_p,significant
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm,accuracy,McNemar,1.0,0.0,small,1.0,False
+exp1_raw_telemetry_llm vs exp3_ranked_evidence_llm,accuracy,McNemar,0.015861,0.818182,large,0.428247,False
+exp1_raw_telemetry_llm vs exp4_graph_no_rank_4k,accuracy,McNemar,1.0,0.0,small,1.0,False
+exp1_raw_telemetry_llm vs exp5_ranked_no_shap,accuracy,McNemar,0.288844,0.5,large,1.0,False
+exp2_evidence_graph_llm vs exp3_ranked_evidence_llm,accuracy,McNemar,0.015861,0.818182,large,0.428247,False
+exp2_evidence_graph_llm vs exp4_graph_no_rank_4k,accuracy,McNemar,1.0,0.0,small,1.0,False
+exp2_evidence_graph_llm vs exp5_ranked_no_shap,accuracy,McNemar,0.288844,0.5,large,1.0,False
+exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k,accuracy,McNemar,0.015861,0.818182,large,0.428247,False
+exp3_ranked_evidence_llm vs exp5_ranked_no_shap,accuracy,McNemar,0.073638,1.0,large,1.0,False
+exp4_graph_no_rank_4k vs exp5_ranked_no_shap,accuracy,McNemar,0.288844,0.5,large,1.0,False
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm vs exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k vs exp5_ranked_no_shap,accuracy,Cochran's Q,0.000419,0.068875,small,0.011732,True
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm,latency_ms,Wilcoxon,0.668443,0.057297,negligible,1.0,False
+exp1_raw_telemetry_llm vs exp3_ranked_evidence_llm,latency_ms,Wilcoxon,0.0,0.999279,large,0.0,True
+exp1_raw_telemetry_llm vs exp4_graph_no_rank_4k,latency_ms,Wilcoxon,0.372614,0.119279,negligible,1.0,False
+exp1_raw_telemetry_llm vs exp5_ranked_no_shap,latency_ms,Wilcoxon,0.0,0.969009,large,0.0,True
+exp2_evidence_graph_llm vs exp3_ranked_evidence_llm,latency_ms,Wilcoxon,0.0,1.0,large,0.0,True
+exp2_evidence_graph_llm vs exp4_graph_no_rank_4k,latency_ms,Wilcoxon,0.417493,0.108468,negligible,1.0,False
+exp2_evidence_graph_llm vs exp5_ranked_no_shap,latency_ms,Wilcoxon,0.0,0.977658,large,0.0,True
+exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k,latency_ms,Wilcoxon,0.0,0.999279,large,0.0,True
+exp3_ranked_evidence_llm vs exp5_ranked_no_shap,latency_ms,Wilcoxon,0.0,0.672793,large,0.0,True
+exp4_graph_no_rank_4k vs exp5_ranked_no_shap,latency_ms,Wilcoxon,0.0,0.962523,large,0.0,True
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm vs exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k vs exp5_ranked_no_shap,latency_ms,Friedman,0.0,0.621622,large,0.0,True
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm,tokens_used,Wilcoxon,0.108809,1.0,large,1.0,False
+exp1_raw_telemetry_llm vs exp3_ranked_evidence_llm,tokens_used,Wilcoxon,0.0,1.0,large,0.0,True
+exp1_raw_telemetry_llm vs exp4_graph_no_rank_4k,tokens_used,Wilcoxon,0.108809,1.0,large,1.0,False
+exp1_raw_telemetry_llm vs exp5_ranked_no_shap,tokens_used,Wilcoxon,0.0,1.0,large,0.0,True
+exp2_evidence_graph_llm vs exp3_ranked_evidence_llm,tokens_used,Wilcoxon,0.0,1.0,large,0.0,True
+exp2_evidence_graph_llm vs exp4_graph_no_rank_4k,tokens_used,Wilcoxon,1.0,0.0,negligible,1.0,False
+exp2_evidence_graph_llm vs exp5_ranked_no_shap,tokens_used,Wilcoxon,0.0,1.0,large,0.0,True
+exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k,tokens_used,Wilcoxon,0.0,1.0,large,0.0,True
+exp3_ranked_evidence_llm vs exp5_ranked_no_shap,tokens_used,Wilcoxon,0.0,0.891532,large,0.0,True
+exp4_graph_no_rank_4k vs exp5_ranked_no_shap,tokens_used,Wilcoxon,0.0,1.0,large,0.0,True
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm vs exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k vs exp5_ranked_no_shap,tokens_used,Friedman,0.0,0.980075,large,0.0,True
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm,valid,Wilcoxon,0.083265,1.0,large,1.0,False
+exp1_raw_telemetry_llm vs exp3_ranked_evidence_llm,valid,Wilcoxon,0.654721,0.995676,large,1.0,False
+exp1_raw_telemetry_llm vs exp4_graph_no_rank_4k,valid,Wilcoxon,0.083265,1.0,large,1.0,False
+exp1_raw_telemetry_llm vs exp5_ranked_no_shap,valid,Wilcoxon,1.0,0.992432,large,1.0,False
+exp2_evidence_graph_llm vs exp3_ranked_evidence_llm,valid,Wilcoxon,0.157299,1.0,large,1.0,False
+exp2_evidence_graph_llm vs exp4_graph_no_rank_4k,valid,Wilcoxon,1.0,0.0,negligible,1.0,False
+exp2_evidence_graph_llm vs exp5_ranked_no_shap,valid,Wilcoxon,0.083265,1.0,large,1.0,False
+exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k,valid,Wilcoxon,0.157299,1.0,large,1.0,False
+exp3_ranked_evidence_llm vs exp5_ranked_no_shap,valid,Wilcoxon,0.317311,1.0,large,1.0,False
+exp4_graph_no_rank_4k vs exp5_ranked_no_shap,valid,Wilcoxon,0.083265,1.0,large,1.0,False
+exp1_raw_telemetry_llm vs exp2_evidence_graph_llm vs exp3_ranked_evidence_llm vs exp4_graph_no_rank_4k vs exp5_ranked_no_shap,valid,Friedman,0.160345,0.022201,small,1.0,False

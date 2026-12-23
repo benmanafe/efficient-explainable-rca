@@ -1,0 +1,5 @@
+comparison,test,b,c,n_discordant,p_exact,p_chisq_cc,holm_adjusted_p,significant,family_size,p_value_used_for_holm,note,q_stat,q_df,kendall_w
+Exp1_raw_telemetry vs Exp2_evidence_graph vs Exp3_graph_no_rank_4k vs Exp4_ranked_no_shap vs Exp5_ranked_shap,Cochran's Q,,,,0.13013172579628507,,,False,,,"Q=7.111111, df=4, n=74, k=5, Kendall W=0.024024",7.111111111111111,4.0,0.024024024024024024
+Exp1_raw_telemetry vs Exp5_ranked_shap,McNemar,2.0,7.0,9.0,0.1796875,0.18242243945173198,0.5390625,False,3.0,exact binomial,b = first correct and second wrong; c = first wrong and second correct,,,
+Exp3_graph_no_rank_4k vs Exp4_ranked_no_shap,McNemar,3.0,5.0,8.0,0.7265625,0.7236736098317629,0.7265625,False,3.0,exact binomial,b = first correct and second wrong; c = first wrong and second correct,,,
+Exp4_ranked_no_shap vs Exp5_ranked_shap,McNemar,0.0,3.0,3.0,0.25,0.24821307898992026,0.5390625,False,3.0,exact binomial,b = first correct and second wrong; c = first wrong and second correct,,,

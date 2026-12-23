@@ -1,0 +1,7 @@
+service,timestamp,rr,sr,mrt,count
+adservice-grpc,1647736200,100.0,99.5,2.5,60
+adservice-grpc,1647736320,100.0,99.0,3.1,60
+adservice-grpc,1647736440,99.5,98.0,4.2,60
+checkoutservice-grpc,1647736200,50.0,100.0,5.0,30
+checkoutservice-grpc,1647736320,55.0,100.0,4.8,30
+checkoutservice-grpc,1647736440,60.0,99.0,5.2,30

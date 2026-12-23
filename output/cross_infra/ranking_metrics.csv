@@ -1,0 +1,4 @@
+scope,top_1_accuracy,top_1_hits,top_3_accuracy,top_3_hits,top_5_accuracy,top_5_hits,mrr,mrr_first_relevant,n_incidents,n_incidents_with_ground_truth,n_nodes,n_positive_nodes,roc_auc,precision,recall,f1,accuracy,tp,fp,tn,fn,n_predicted_positive,n_incidents_without_ground_truth,fold,train_cloudbed,rank_cloudbed,decision_threshold,n_features_used
+pooled,0.445946,33,0.527027,39,0.567568,42,0.367296,0.510535,74,53,2939,142,0.861854,0.565574,0.485915,0.522727,0.957128,69,53,2744,73,122,21,,,,,
+fold_A,0.461538,18,0.512821,20,0.538462,21,0.368575,0.508652,39,28,1559,71,0.830522,0.785714,0.464789,0.584071,0.969852,33,9,1479,38,42,11,A,cloudbed-1,cloudbed-2,0.454,247.0
+fold_B,0.428571,15,0.542857,19,0.6,21,0.36587,0.512633,35,25,1380,71,0.900924,0.45,0.507042,0.476821,0.942754,36,44,1265,35,80,10,B,cloudbed-2,cloudbed-1,0.282,239.0

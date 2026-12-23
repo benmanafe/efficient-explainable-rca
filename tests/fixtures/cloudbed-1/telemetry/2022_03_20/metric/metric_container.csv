@@ -1,0 +1,11 @@
+timestamp,cmdb_id,kpi_name,value
+1647736200,node-1.shippingservice-1,container_cpu_usage,0.45
+1647736260,node-1.shippingservice-1,container_cpu_usage,0.52
+1647736320,node-1.shippingservice-1,container_cpu_usage,0.48
+1647736380,node-1.shippingservice-1,container_memory_usage,128.0
+1647736200,node-1.emailservice-0,container_cpu_usage,0.12
+1647736260,node-1.emailservice-0,container_cpu_usage,0.15
+1647736320,node-1.emailservice-0,container_cpu_usage,0.11
+1647736200,node-1,container_network_rx_bytes,1024.0
+1647736260,node-1,container_network_rx_bytes,2048.0
+1647736320,node-1,container_network_rx_bytes,1536.0

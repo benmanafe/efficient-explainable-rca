@@ -1,0 +1,3 @@
+timestamp,cmdb_id,span_id,trace_id,duration,type,status_code,operation_name,parent_span
+1647737000395,recommendationservice2-0,span_201,trace_f,200,rpc,0,grpc.hipstershop.RecommendationService/ListRecommendations,
+1647737000595,frontend-0,span_202,trace_f,150,rpc,0,hipstershop.CheckoutService/PlaceOrder,span_201

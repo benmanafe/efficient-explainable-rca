@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Environments / secrets
+.env
+.venv/
+venv/
+
+# Editor / agent tooling
+.vscode/
+AGENTS.md
+.claude/
+
+# Superseded / frozen copies
+_archive/
+snapshots/
+
+# Large or regenerable outputs
+output/datasets/
+output/models/
+output/figures/
+output/cross_infra/step2/
+*.jsonl
+*.joblib
+*.pkl
+
+# Bulk results (regenerate via RUN_GUIDE.md)
+output/results/per_incident_*.csv
+output/results/summary_llama31.csv
+output/results/statistical_tests_v4.csv
+output/cross_infra/combined_*.csv
+output/cross_infra/pooled_rankings.csv
+output/cross_infra/pooled_per_incident.csv
+output/cross_infra/llm/
+output/cross_infra/llm_both_folds/
+output/cross_infra/llm_exp1/
+output/cross_infra/old_vs_new_comparison.csv
+output/cross_infra/graph_vs_pooled_ranking_check.*
+output/cross_infra/run_log.txt
+output/cross_infra/correctness_matrix.csv
+output/cross_infra/token_latency.csv
+output/cross_infra/summary.json
+output/cross_infra/per_incident.csv
+output/cross_infra/fold_*/rankings.csv
+output/cross_infra/fold_*/per_incident.csv
+output/cross_infra/fold_*/shap_top_nodes.csv
+output/cross_infra/fold_*/shap_feature_importance.csv
+output/cross_infra/fold_*/feature_importance.csv
+output/cross_infra/fold_*/split_incidents.json
+output/cross_infra/fold_*/reproduction_check.json
+output/cross_infra/fold_*/models/
+
+# Thesis drafts
+ENG_Draft_Thesis_*.md
+ENG_Draft_Thesis_*.pdf
+paper/

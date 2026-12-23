@@ -1,0 +1,2 @@
+Experiment,Accuracy,SBERT,RCC,Mean_Lat_ms,Median_Lat_ms,Mean_Tokens,Valid_Rate,N
+exp5_ranked_no_shap,0.0946,0.5392,0.0838,14234.61,10344.36,3952.3,0.9595,74

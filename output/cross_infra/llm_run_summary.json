@@ -1,0 +1,93 @@
+{
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "token_budget": 8000,
+  "top_k": 5,
+  "target_infra": "cloudbed-1",
+  "source_infra": "cloudbed-2",
+  "n_target_incidents": 35,
+  "graph_ranking_check": {
+    "n_incidents": 35,
+    "same_node_set_count": 35,
+    "same_full_order_count": 35,
+    "top5_same_count": 35,
+    "max_abs_probability_difference": 2.220446049250313e-16,
+    "all_match": true
+  },
+  "runs": [
+    {
+      "experiment": "Exp4_ranked_no_shap",
+      "seed": "none",
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 744.0,
+      "elapsed_minutes": 12.4,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp4_ranked_no_shap",
+      "seed": 42,
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 738.0,
+      "elapsed_minutes": 12.3,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp4_ranked_no_shap",
+      "seed": 43,
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 738.0,
+      "elapsed_minutes": 12.3,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp4_ranked_no_shap",
+      "seed": 44,
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 738.0,
+      "elapsed_minutes": 12.3,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp5_ranked_shap",
+      "seed": "none",
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 564.0,
+      "elapsed_minutes": 9.4,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp5_ranked_shap",
+      "seed": 42,
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 564.0,
+      "elapsed_minutes": 9.4,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp5_ranked_shap",
+      "seed": 43,
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 624.0,
+      "elapsed_minutes": 10.4,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    },
+    {
+      "experiment": "Exp5_ranked_shap",
+      "seed": 44,
+      "n_rows": 74,
+      "n_target_rows": 35,
+      "elapsed_seconds": 732.0,
+      "elapsed_minutes": 12.2,
+      "timing_note": "Measured from the run log; Exp5 seed 44 was split by a shell timeout and resumed from checkpoint."
+    }
+  ],
+  "optional_seed_condition": "All Exp4/Exp5 runs completed in under 13 minutes of LLM wall time, below the 30-minute condition."
+}

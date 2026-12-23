@@ -1,0 +1,3 @@
+timestamp,cmdb_id,span_id,trace_id,duration,type,status_code,operation_name,parent_span
+1647796100395,frontend-0,span_101,trace_e,100,rpc,0,hipstershop.CheckoutService/PlaceOrder,
+1647796100495,checkoutservice-0,span_102,trace_e,80,rpc,0,grpc.hipstershop.CartService/AddItem,span_101
